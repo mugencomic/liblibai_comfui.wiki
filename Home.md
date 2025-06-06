@@ -12,6 +12,8 @@
 
 2. 安装triton-windows与SageAttention 
 
+[参考一：triton github地址](https://github.com/woct0rdho/triton-windows)
+triton最容易出问题需要仔细看
 要用KJ工作流的wan节点，需要在虚拟环境中安装这两个包。同样在comfyui的python环境文件夹中呼出终端，依序安装triton-windows与SageAttention
 其中注意sageattention不可以用普通的
 `pip install sageattention `
@@ -40,3 +42,12 @@
      "value": "use-pytorch-cross-attention"
    }`
 后面，保存。注意逗号，修改前建议备份。
+
+4. 清除缓存
+
+根据triton官方文档的排错，如果出现`PY_SSIZE_T_CLEAN macro must be defined for '#' formats`报错，则需要清除以下路径的缓存
+
+> C:\Users\your username\\.triton\cache\
+
+> C:\Users\your username\AppData\Local\Temp\torchinductor_<your username>\
+
