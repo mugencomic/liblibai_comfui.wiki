@@ -1,16 +1,14 @@
 目前liblib客户端的pytorch和cuda版本都是比较旧的，这导致很多加速类插件、wan视频插件无法安装
 在折腾客户端之前，应保证环境变量已配好。lib客户端带的python版本为3.12.7，后续如果升级python版本则可能导致一系列兼容性变化。
 
-1. 升级torch版本 
+1. **升级torch版本** 
 
 于 [pytorch官网](https://pytorch.org/)查看目前支持的cuda版本，目前选择2.7正式版，对应cuda12.8。与此同时将xformers一同编译。
 
 在comfyui的python文件夹 `LiblibAI-workspace\comfyui-deploy-win\python_embeded`  下，右键“在终端中打开”或在资源管理器地址栏中输入“cmd”呼出终端。 复制黏贴代码 
 > python.exe -m pip install -U xformers torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128 
 
-跑完代码后，打开客户端启动检查是否成功启动xformers模块
-
-2. 安装triton-windows与SageAttention 
+2. **安装triton-windows与SageAttention**
 
 [参考一：triton github地址](https://github.com/woct0rdho/triton-windows)
 triton最容易出问题需要仔细看
@@ -24,9 +22,9 @@ triton最容易出问题需要仔细看
 
 > python.exe -m pip install D:\downloads\sageattention-2.1.1+cu128torch2.7.0-cp312-cp312-win_amd64.whl
 
-“-m”参数保证在该虚拟环境内安装，否则是会用系统的python（如果你有安装）安装。 
+据triton官方文档所说，30系对fp8_e4m3fn不支持加速，体现在运行wan2.1，如果载入fp8_e4m3fn量化分支会报错，切换成fp8_e5m2分支模型则通过。（像T5模型的量化没有运用加速因此不影响）
 
-3. 重装bitsandbytes
+3. **重装bitsandbytes**
 
 lib端带的bitsandbytes版本太低，不支持triton与cuda12.8，重装
 
@@ -34,7 +32,7 @@ lib端带的bitsandbytes版本太低，不支持triton与cuda12.8，重装
 
 > python.exe -m pip install "bitsandbytes>=0.46.0"
 
-4. 在客户端内添加加速选项 
+4. **在客户端内添加加速选项**
 
 客户端默认只有3种加速选项而没有SageAttention选项，打开（LiblibAI-workspace\comfyui-deploy-win\ComfyUI）内的**comfyui_args**文件，此时你应该已安装VS，使用VS来编辑此JSON文件比较方便。将以下内容复制
 
@@ -51,9 +49,9 @@ lib端带的bitsandbytes版本太低，不支持triton与cuda12.8，重装
    }`
 后面，保存。注意逗号，修改前建议备份。
 
-5. 清除缓存
+5. **清除缓存**
 
-根据triton官方文档的排错，如果出现`PY_SSIZE_T_CLEAN macro must be defined for '#' formats`报错，则需要清除以下路径的缓存
+根据triton官方文档的排错，如果出现`PY_SSIZE_T_CLEAN macro must be defined for '#' formats`报错，则需要清除以下路径的缓存。一般是安装过别的triton导致的，清除全部缓存基本要重来。
 
 > C:\Users\your username\\.triton\cache\
 
