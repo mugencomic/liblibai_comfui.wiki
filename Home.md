@@ -13,11 +13,14 @@
 2. 安装triton-windows与SageAttention 
 
 要用KJ工作流的wan节点，需要在虚拟环境中安装这两个包。同样在comfyui的python环境文件夹中呼出终端，依序安装triton-windows与SageAttention
+其中注意sageattention不可以用普通的
+`pip install sageattention `
+方法安装，此法只能安装v1。而应该去 [官方github地址](https://github.com/woct0rdho/SageAttention/releases)
+寻找对应python、pytorch、cuda版本下载轮子，然后安装（轮子文件下载后右键复制文件地址，代替下面第二条命令中的路径）
+
 >  python.exe -m pip install -U triton-windows 
 
-> git clone https://github.com/thu-ml/SageAttention 
-
-> python.exe -m pip install sageattention 
+> python.exe -m pip install D:\downloads\sageattention-2.1.1+cu128torch2.8.0-cp312-cp312-win_amd64.whl
 
 “-m”参数保证在该虚拟环境内安装，否则是会用系统的python（如果你有安装）安装。 我在完成上述操作后，还遇到了bitsandbytes报错，这是因为刚才编译xformers和torch时，编译的是非GPU版本，不带GPU加速。单纯重装bitsandbytes无效。 权宜之计，找别的环境包（我会上传我用的到此项目中）里的bitsandbytes文件夹，放到我们的lib客户端内（LiblibAI-workspace/comfyui-deploy-win/python_embeded/Lib/site-packages/），不再报错。
 
