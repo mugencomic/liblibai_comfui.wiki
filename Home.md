@@ -25,6 +25,8 @@ triton最容易出问题需要仔细看。
 
 > python.exe -m pip install D:\downloads\sageattention-2.1.1+cu128torch2.7.0-cp312-cp312-win_amd64.whl
 
+轮子文件中，cu128代表cuda版本，torch2.7.0代表pytorch版本，cp312代表python版本。这在其他python相关依赖命名规范亦是如此。
+
 据triton官方文档所说，30系对fp8_e4m3fn不支持加速，体现在运行wan2.1，如果载入fp8_e4m3fn量化分支会报错，切换成fp8_e5m2分支模型则通过。（像T5模型的量化没有运用加速因此不影响）
 
 3. **重装bitsandbytes**
