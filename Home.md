@@ -1,5 +1,5 @@
 目前liblib客户端的pytorch和cuda版本都是比较旧的，这导致很多加速类插件、wan视频插件无法安装
-在折腾客户端之前，应保证
+在折腾客户端之前，应保证环境变量已配好。lib客户端带的python版本为3.12.7，后续如果升级python版本则可能导致一系列兼容性变化。
 
 1. 升级torch版本 
 
@@ -22,7 +22,7 @@ triton最容易出问题需要仔细看
 
 >  python.exe -m pip install -U triton-windows 
 
-> python.exe -m pip install D:\downloads\sageattention-2.1.1+cu128torch2.8.0-cp312-cp312-win_amd64.whl
+> python.exe -m pip install D:\downloads\sageattention-2.1.1+cu128torch2.7.0-cp312-cp312-win_amd64.whl
 
 “-m”参数保证在该虚拟环境内安装，否则是会用系统的python（如果你有安装）安装。 
 
