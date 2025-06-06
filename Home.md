@@ -26,4 +26,17 @@
 
 3. 在客户端内添加加速选项 
 
-客户端默认只有3种加速选项而没有SageAttention选项，打开（LiblibAI-workspace\comfyui-deploy-win\ComfyUI）内的comfyui_args文件，此时你应该已安装VS，使用VS来编辑此JSON文件比较方便。
+客户端默认只有3种加速选项而没有SageAttention选项，打开（LiblibAI-workspace\comfyui-deploy-win\ComfyUI）内的**comfyui_args**文件，此时你应该已安装VS，使用VS来编辑此JSON文件比较方便。将以下内容复制
+
+`
+,
+        {
+          "desc": "使用Sage-attention",
+          "value": "use-sage-attention"
+        }
+`
+，粘贴至`   {
+     "desc": "使用pytorch 2.0",
+     "value": "use-pytorch-cross-attention"
+   }`
+后面，保存。注意逗号，修改前建议备份。
