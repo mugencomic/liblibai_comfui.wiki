@@ -37,6 +37,8 @@ lib端带的bitsandbytes版本太低，不支持triton与cuda12.8，重装
 
 4. **在客户端内添加加速选项**
 
+这一步并非必要，在工作流中可以加入[KJNOTES](https://github.com/kijai/ComfyUI-KJNodes)的patcher节点与模型加载器联结达到sage加速效果，KJ的wan模型加载节点也集成了该选项。
+
 客户端默认只有3种加速选项而没有SageAttention选项，打开（LiblibAI-workspace\comfyui-deploy-win\ComfyUI）内的**comfyui_args**文件，此时你应该已安装VS，使用VS来编辑此JSON文件比较方便。将以下内容复制
 
 `
