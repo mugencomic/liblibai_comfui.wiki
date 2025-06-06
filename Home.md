@@ -11,7 +11,10 @@
 2. **安装triton-windows与SageAttention**
 
 [参考一：triton github地址](https://github.com/woct0rdho/triton-windows)
-triton最容易出问题需要仔细看
+triton最容易出问题需要仔细看。
+
+首先补充运行库，如果电脑里有安装同样版本的python，可以从python文件夹里借用复制到上述虚拟环境文件夹里。也可以按照triton教的，从[它提供的地址](https://github.com/woct0rdho/triton-windows/releases/download/v3.0.0-windows.post1/python_3.12.7_include_libs.zip)下载，解压到 `LiblibAI-workspace\comfyui-deploy-win\python_embeded`中，内容其实就是`include`和`libs`两个文件夹。
+
 要用KJ工作流的wan节点，需要在虚拟环境中安装这两个包。同样在comfyui的python环境文件夹中呼出终端，依序安装triton-windows与SageAttention
 其中注意sageattention不可以用普通的
 `pip install sageattention `
