@@ -21,7 +21,7 @@ triton最容易出问题需要仔细看。
 方法安装，此法只能安装v1。而应该去 [官方github地址](https://github.com/woct0rdho/SageAttention/releases)
 寻找对应python、pytorch、cuda版本下载轮子，然后安装（轮子文件下载后右键复制文件地址，代替下面第二条命令中的路径）
 
->  python.exe -m pip install -U triton-windows 
+> python.exe -m pip install -U triton-windows 
 
 > python.exe -m pip install D:\downloads\sageattention-2.1.1+cu128torch2.7.0-cp312-cp312-win_amd64.whl
 
@@ -39,7 +39,7 @@ lib端带的bitsandbytes版本太低，不支持triton与cuda12.8，重装
 
 4. **在客户端内添加加速选项**
 
-这一步并非必要，在工作流中可以加入[KJNOTES](https://github.com/kijai/ComfyUI-KJNodes)的patcher节点与模型加载器联结达到sage加速效果，KJ的wan模型加载节点也集成了该选项。
+这一步并非必要，在工作流中可以加入[KJNOTES](https://github.com/kijai/ComfyUI-KJNodes)的Patch Sage Attention KJ节点与模型加载器联结达到sage加速效果，KJ的wan模型加载节点也集成了该选项。
 
 客户端默认只有3种加速选项而没有SageAttention选项，打开（LiblibAI-workspace\comfyui-deploy-win\ComfyUI）内的**comfyui_args**文件，此时你应该已安装VS，使用VS来编辑此JSON文件比较方便。将以下内容复制
 
