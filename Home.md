@@ -75,3 +75,6 @@ lib端带的bitsandbytes版本太低，不支持triton与cuda12.8，重装
 
 > C:\Users\你的用户名\AppData\Local\Temp\torchinductor_你的用户名\
 
+6. **添加模型链接**
+
+以此法升级过后，模型链接会失效，需要手动在（LiblibAI-workspace\comfyui-deploy-win\ComfyUI）内的**extra_model_paths**添加链接
