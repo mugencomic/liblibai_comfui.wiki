@@ -1,5 +1,6 @@
 目前liblib客户端的pytorch和cuda版本都是比较旧的，这导致很多加速类插件、wan视频插件无法安装。以此法升级环境后，50系显卡也可以使用。也能支持Sage-Attention加速、wan视频生成。
-在折腾客户端之前，应保证环境变量已配好。可以[参考视频操作](https://www.bilibili.com/video/BV1heXUYbEbt)
+
+在折腾客户端之前，如果之前已经用了一段时间，最好备份（LiblibAI-workspace\comfyui-deploy-win\），方便把以前的图库、工作流转移出来。应该然后尽量配好环境变量。环境相关可以[参考视频操作](https://www.bilibili.com/video/BV1heXUYbEbt)
 
 * Nvidia驱动，目前pytorch预编译版本最高对应到cuda12.8，驱动向下兼容理论可以安装最新的，但不能比所选的pytorch对应的低。
 
