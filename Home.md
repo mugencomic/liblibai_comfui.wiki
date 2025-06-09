@@ -1,5 +1,15 @@
 目前liblib客户端的pytorch和cuda版本都是比较旧的，这导致很多加速类插件、wan视频插件无法安装
-在折腾客户端之前，应保证环境变量已配好。lib客户端带的python版本为3.12.7，后续如果升级python版本则可能导致一系列兼容性变化。
+在折腾客户端之前，应保证环境变量已配好。可以[参考视频操作](https://www.bilibili.com/video/BV1heXUYbEbt)
+
+* Nvidia驱动，目前pytorch预编译版本最高对应到cuda12.8，驱动向下兼容理论可以安装最新的，但不能比所选的pytorch对应的低。
+
+* Visual Studio，2022，2019应该都不要紧，点C++桌面开发，勾选到CMAKE以及win11、win10的SDK。这个需要手动配置环境变量。当python环境涉及编译时会需要用到。
+
+* [Cuda Toolkit](https://developer.nvidia.com/cuda-toolkit-archive)，安装好自动配置环境变量，版本对应Nvidia驱动。安装时可以去掉VS、声卡等组件因为之前已经装好了。
+
+* Python，只使用comfyui windows portable（便携版，也叫standalone）的话其实没必要特地去装。
+
+lib客户端带的python版本为3.12.7，后续如果升级python版本则可能导致一系列兼容性变化。
 
 1. **升级torch版本** 
 
