@@ -29,12 +29,12 @@ triton最容易出问题需要仔细看。
 要用KJ工作流的wan节点，需要在虚拟环境中安装这两个包。同样在comfyui的python环境文件夹中呼出终端，依序安装triton-windows与SageAttention
 其中注意sageattention不可以用普通的
 `pip install sageattention `
-方法安装，此法只能安装v1。而应该去 [官方github地址](https://github.com/woct0rdho/SageAttention/releases)
+方法安装，此法只能安装v1。目前已经到2.2版本，应该去 [官方github地址](https://github.com/woct0rdho/SageAttention/releases)
 寻找对应python、pytorch、cuda版本下载轮子，然后安装（轮子文件下载后右键复制文件地址，代替下面第二条命令中的路径）
 
 > python.exe -m pip install -U triton-windows 
 
-> python.exe -m pip install D:\downloads\sageattention-2.1.1+cu128torch2.7.0-cp312-cp312-win_amd64.whl
+> python.exe -m pip install D:\downloads\sageattention-2.2.0+cu128torch2.7.1-cp312-cp312-win_amd64.whl
 
 轮子文件中，cu128代表cuda版本，torch2.7.0代表pytorch版本，cp312代表python版本。这在其他python相关依赖命名规范亦是如此。
 
