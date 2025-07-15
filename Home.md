@@ -67,7 +67,7 @@ lib端带的bitsandbytes版本太低，不支持triton与cuda12.8，重装
    }`
 后面，保存。注意逗号，修改前建议备份。
 
-5. **清除缓存**
+5. **清除缓存（出错时才需要）**
 
 根据triton官方文档的排错，如果出现`PY_SSIZE_T_CLEAN macro must be defined for '#' formats`报错，则需要清除以下路径的缓存。一般是安装过别的triton导致的，清除全部缓存基本要重来。
 
